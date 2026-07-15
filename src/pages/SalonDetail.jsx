@@ -54,9 +54,9 @@ export default function SalonDetail() {
     : null;
 
   return (
-    <div className="bg-background min-h-screen pb-32">
+    <div className="bg-background min-h-screen pb-32 lg:pb-12">
       
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-12 relative">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-12 pt-8 md:pt-12 relative">
         
         {/* Integrated Salon Header */}
         <div className="mb-10">
@@ -220,12 +220,12 @@ export default function SalonDetail() {
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-center gap-1 bg-surface-variant/50 px-2.5 py-1 rounded-lg">
+                        <div className="flex items-center gap-1 bg-surface-variant/50 px-2.5 py-1 rounded-lg shrink-0 ml-2">
                           <span className="font-label-md text-on-surface font-bold">{review.rating}</span>
                           <span className="material-symbols-outlined text-[16px] text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
                         </div>
                       </div>
-                      <p className="font-body-md text-on-surface-variant leading-relaxed flex-grow text-[1rem]">
+                      <p className="font-body-md text-on-surface-variant leading-relaxed flex-grow text-[1rem] break-words">
                         "{review.comment}"
                       </p>
                     </div>

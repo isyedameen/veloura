@@ -6,6 +6,7 @@ export default function Navbar() {
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -17,6 +18,7 @@ export default function Navbar() {
 
   const handleLogout = () => {
     logout();
+    setMobileMenuOpen(false);
     navigate('/');
   };
 
@@ -86,7 +88,47 @@ export default function Navbar() {
               </Link>
             </>
           )}
+          <button 
+            className="md:hidden p-2 text-primary hover:bg-primary/10 rounded-lg transition-colors ml-2"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+          >
+            <span className="material-symbols-outlined">{mobileMenuOpen ? 'close' : 'menu'}</span>
+          </button>
         </div>
+      </div>
+
+      {/* Mobile Menu */}
+      <div className={`md:hidden overflow-hidden transition-all duration-300 ${mobileMenuOpen ? 'max-h-96 border-b border-outline-variant/40' : 'max-h-0'}`}>
+        <ul className="px-margin-mobile py-4 space-y-4 bg-surface-container-lowest/95 backdrop-blur-md">
+          <li>
+            <Link to="/salons" onClick={() => setMobileMenuOpen(false)} className="block font-label-md text-label-md text-primary">
+              Discovery
+            </Link>
+          </li>
+          <li>
+            <Link to="/community" onClick={() => setMobileMenuOpen(false)} className="block font-label-md text-label-md text-secondary hover:text-primary">
+              Community
+            </Link>
+          </li>
+          {isAuthenticated && (
+            <li>
+              <Link
+                to={
+                  user?.role === 'ADMIN'
+                    ? '/dashboard/admin'
+                    : user?.role === 'SALON_OWNER'
+                    ? '/dashboard/owner'
+                    : '/dashboard/customer'
+                }
+                onClick={() => setMobileMenuOpen(false)}
+                className="block font-label-md text-label-md text-secondary hover:text-primary"
+              >
+                Workspace
+              </Link>
+            </li>
+          )}
+        </ul>
       </div>
     </nav>
   );

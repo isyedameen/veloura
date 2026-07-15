@@ -253,7 +253,7 @@ export default function SalonOwnerDashboard() {
       </div>
 
       {/* KPI Row — real data */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <div className="bg-surface-container-lowest rounded-2xl p-5 border border-surface-variant">
           <p className="font-label-sm text-on-surface-variant mb-1">
             {selectedMonth ? 'Monthly Revenue' : 'Lifetime Revenue'}

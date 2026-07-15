@@ -143,9 +143,9 @@ export default function DashboardLayout() {
   );
 
   return (
-    <div className="flex h-screen overflow-hidden bg-surface">
+    <div className="flex h-[100dvh] overflow-hidden bg-surface">
       {/* ── Desktop Sidebar ── */}
-      <aside className="hidden md:flex flex-col w-64 shrink-0 bg-surface-container border-r border-surface-variant h-screen overflow-hidden">
+      <aside className="hidden md:flex flex-col w-64 shrink-0 bg-surface-container border-r border-surface-variant h-[100dvh] overflow-hidden">
         <SidebarContent />
       </aside>
 

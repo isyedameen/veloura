@@ -68,7 +68,7 @@ export default function LandingPage() {
   };
   return (
     <>
-      <section className="relative min-h-[921px] flex items-center justify-center pt-24 pb-section-padding px-margin-mobile md:px-margin-desktop">
+      <section className="relative min-h-[100svh] md:min-h-[921px] flex items-center justify-center pt-24 pb-section-padding px-margin-mobile md:px-margin-desktop">
         <div className="absolute inset-0 z-0 overflow-hidden">
           <div 
             className="absolute inset-0 bg-cover bg-center object-cover scale-105" 
@@ -129,7 +129,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-gutter auto-rows-[200px] md:auto-rows-[250px]">
             {categories.map((category, index) => {
               // Apply dynamic spans for a masonry-like feel based on index
-              const span = index === 0 ? 'col-span-2 row-span-2' : index === 3 ? 'col-span-2' : '';
+              const span = index === 0 ? 'md:col-span-2 md:row-span-2 col-span-2' : index === 3 ? 'md:col-span-2' : '';
               
               // Map realistic premium images for each category
               let image = 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80';

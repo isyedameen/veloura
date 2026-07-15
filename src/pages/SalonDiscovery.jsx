@@ -14,6 +14,7 @@ export default function SalonDiscovery() {
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [sortBy, setSortBy] = useState('recommended');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -113,8 +114,17 @@ export default function SalonDiscovery() {
 
   return (
     <div className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full flex flex-col md:flex-row gap-gutter pb-section-padding pt-8">
+      {/* Mobile Filter Toggle */}
+      <button 
+        className="md:hidden flex items-center justify-between w-full p-4 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant font-label-md text-on-surface"
+        onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
+      >
+        <span className="flex items-center gap-2"><span className="material-symbols-outlined">filter_list</span> Filters</span>
+        <span className="material-symbols-outlined">{mobileFiltersOpen ? 'expand_less' : 'expand_more'}</span>
+      </button>
+
       {/* Left Sidebar: Filters */}
-      <aside className="w-full md:w-[280px] shrink-0 space-y-stack-lg sticky top-[120px] h-fit">
+      <aside className={`w-full md:w-[280px] shrink-0 space-y-stack-lg md:sticky md:top-[120px] h-fit ${mobileFiltersOpen ? 'block' : 'hidden md:block'}`}>
         <div className="flex items-center justify-between border-b border-outline-variant pb-stack-sm">
           <h2 className="font-headline-md text-headline-md text-on-surface">Filters</h2>
           <button 
@@ -155,7 +165,7 @@ export default function SalonDiscovery() {
       {/* Right Side: Discovery Content */}
       <section className="flex-grow flex flex-col gap-stack-lg">
         {/* Top Controls */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-stack-md bg-surface-container-lowest p-4 rounded-xl shadow-[0_4_20px_rgba(91,58,94,0.05)]">
+        <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-stack-md bg-surface-container-lowest p-4 rounded-xl shadow-[0_4_20px_rgba(91,58,94,0.05)]">
           <div className="relative w-full md:max-w-md">
             <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
             <input 
@@ -169,23 +179,23 @@ export default function SalonDiscovery() {
               }}
             />
           </div>
-          <div className="flex items-center gap-2 bg-surface-container rounded-lg p-1">
-            <button className="flex items-center gap-2 px-4 py-2 bg-surface-container-lowest rounded shadow-sm font-label-md text-label-md text-primary transition-all">
+          <div className="flex items-center gap-2 bg-surface-container rounded-lg p-1 shrink-0">
+            <button className="flex items-center justify-center gap-2 px-4 py-2 w-full bg-surface-container-lowest rounded shadow-sm font-label-md text-label-md text-primary transition-all">
               <span className="material-symbols-outlined text-[20px]">grid_view</span> Grid
             </button>
           </div>
         </div>
 
         {/* Results Count & Sort */}
-        <div className="flex justify-between items-end">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
           <div>
             <h1 className="font-headline-lg text-headline-lg text-on-surface">Premium Salons</h1>
             <p className="font-body-md text-body-md text-on-surface-variant mt-1">Showing {filteredAndSortedSalons.length} results.</p>
           </div>
-          <div className="hidden md:flex items-center gap-2">
+          <div className="flex items-center gap-2">
             <span className="font-body-sm text-body-sm text-outline">Sort by:</span>
             <select 
-              className="veloura-input bg-transparent font-label-md text-label-md text-primary cursor-pointer pr-8"
+              className="veloura-input bg-transparent font-label-md text-label-md text-primary cursor-pointer pr-8 py-1"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
             >

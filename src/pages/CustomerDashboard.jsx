@@ -82,7 +82,7 @@ export default function CustomerDashboard() {
       ) : (
         <>
           {/* Stats Row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
             <div className="bg-surface-container-lowest rounded-2xl p-6 border border-surface-variant shadow-[0_4px_20px_rgba(91,58,94,0.03)] flex flex-col justify-center">
               <p className="font-label-md text-on-surface-variant mb-1 uppercase tracking-wider text-[11px]">Total Bookings</p>
               <p className="font-headline-md text-primary font-bold text-3xl">{counts.ALL}</p>

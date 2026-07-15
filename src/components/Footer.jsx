@@ -15,7 +15,7 @@ export default function Footer() {
             © 2024 Veloura Beauty. All rights reserved.
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-x-16 gap-y-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-8 md:gap-x-16 gap-y-4">
           <Link to="#" className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors font-bold">About Us</Link>
           <Link to="#" className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors">Terms of Service</Link>
           <Link to="#" className="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors">Privacy Policy</Link>
